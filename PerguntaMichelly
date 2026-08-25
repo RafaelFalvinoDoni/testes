@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pergunta Importante ❤️</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #fce4ec;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .card {
+      background: white;
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+      text-align: center;
+      max-width: 400px;
+      width: 90%;
+    }
+
+    h1 {
+      color: #ad1457;
+      font-size: 2rem;
+      margin-bottom: 30px;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    button {
+      padding: 12px 30px;
+      font-size: 1.1rem;
+      font-weight: bold;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: transform 0.2s, background-color 0.2s;
+    }
+
+    .btn-sim {
+      background-color: #e91e63;
+      color: white;
+    }
+
+    .btn-sim:hover {
+      background-color: #c2185b;
+      transform: scale(1.05);
+    }
+
+    .btn-nao {
+      background-color: #757575;
+      color: white;
+    }
+
+    .btn-nao:hover {
+      background-color: #616161;
+      transform: scale(1.05);
+    }
+
+    /* Estilo do Coração Grande na resposta SIM */
+    .heart {
+      font-size: 100px;
+      color: #e91e63;
+      animation: pulse 1s infinite alternate;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      100% { transform: scale(1.2); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card" id="card">
+    <h1>Você me ama?</h1>
+    <div class="buttons">
+      <button class="btn-sim" onclick="respostaSim()">Sim</button>
+      <button class="btn-nao" onclick="respostaNao()">Não</button>
+    </div>
+  </div>
+
+  <script>
+    function respostaSim() {
+      const card = document.getElementById('card');
+      card.innerHTML = `
+        <div class="heart">❤️</div>
+        <h1 style="margin-top: 20px;">Eu também te amo! 🥰</h1>
+      `;
+    }
+
+    function respostaNao() {
+      const card = document.getElementById('card');
+      card.innerHTML = `
+        <h1 style="color: #d32f2f;">Resposta errada! 😜</h1>
+        <p style="font-size: 1.2rem; color: #555;">Refaça o teste</p>
+      `;
+    }
+  </script>
+
+</body>
+</html>
